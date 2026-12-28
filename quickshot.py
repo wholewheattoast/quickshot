@@ -283,7 +283,8 @@ def write_out_template(dictionary, path, fn, template):
     import pystache
 
     html_path = "{}/{}".format(path, fn)
-    results_template = open("_templates/{}".format(template)).read()
+    with open("_templates/{}".format(template)) as template_file:
+        results_template = template_file.read()
     html_results = pystache.render(results_template, dictionary)
     # need to encode to pass to write()
     html_results_encoded = html_results.encode(
